@@ -72,6 +72,12 @@ SAD_FARMER_LOCAL = "sad_farmer.png"
 
 # URL de votre API locale (Backend FastAPI)
 API_URL = "http://127.0.0.1:8000/predict"
+LEGACY_MODEL_ID = "plant-doctor-bundled-23-class-v1"
+CITRUS_MODEL_ID = "morocco-citrus-visual-v1"
+CITRUS_MODEL_FILE = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "artifacts", "morocco-citrus-visual-v1", "best.keras",
+)
 
 # Images de secours en ligne (si les fichiers locaux n'existent pas)
 FALLBACK_HAPPY_URL = "https://img.freepik.com/premium-photo/happy-smiling-male-farmer-worker-crop-picking-fresh-ripe-apples-orchard-garden-during-autumn-harvest-harvesting-time_194143-11991.jpg"
@@ -122,12 +128,13 @@ with st.sidebar:
         st.markdown("""
         1. **Téléchargez** une photo de feuille.
         2. **Analysez** avec l'IA.
-        3. **Consultez** le diagnostic.
+        3. **Consultez** le résultat indicatif.
         """)
         
     # E. Cultures Supportées
     with st.expander("🌱 Cultures supportées"):
         st.markdown("""
+        - 🍎 Pomme
         - 🍅 Tomate
         - 🥔 Pomme de terre
         - 🌽 Maïs
@@ -136,6 +143,7 @@ with st.sidebar:
 
     # F. Pied de page
     st.markdown("---")
+    st.caption("Démo locale : la photo est envoyée au service local pour analyse et n’est pas enregistrée sur disque par l’application.")
     st.caption("© 2025 AI Agriculture Project\nVersion 1.0.0")
 
 # ==========================================
@@ -150,16 +158,53 @@ if st.session_state.prediction_data is None:
         with col_text:
             st.title("🌿 Plant Doctor AI")
             st.markdown("### Protégez vos cultures grâce à l'IA")
-            st.write("Téléchargez une photo de feuille. Notre IA l'analysera pour détecter les maladies.")
+            st.write("Téléchargez une photo de feuille. Le modèle cherchera une catégorie visuelle connue.")
+
+            model_choices = {"Modèle actuel — 5 cultures (expérimental)": LEGACY_MODEL_ID}
+            if os.path.isfile(CITRUS_MODEL_FILE):
+                model_choices["Aperçu recherche — agrumes du Maroc (expérimental)"] = CITRUS_MODEL_ID
+            selected_model_label = st.selectbox("Choisir le modèle", list(model_choices))
+            selected_model_id = model_choices[selected_model_label]
+            if selected_model_id == CITRUS_MODEL_ID:
+                st.warning(
+                    "Aperçu de recherche seulement : entraîné avec un petit jeu de données de Fès-Meknès. "
+                    "Son test portait sur 113 photos de seulement 3 arbres. Il ne confirme pas une maladie "
+                    "et ne doit pas guider seul une décision agricole."
+                )
+            else:
+                st.warning(
+                    "Prototype expérimental : le modèle couvre seulement la pomme, le maïs, "
+                    "le poivron, la pomme de terre et la tomate. Il peut se tromper, surtout "
+                    "sur d'autres cultures ou des photos prises au champ. Ce n'est pas un diagnostic confirmé."
+                )
             
             # Widget d'upload
-            uploaded_file = st.file_uploader("Glissez votre fichier ici", type=["jpg", "png", "jpeg"])
+            uploaded_file = st.file_uploader(
+                "Glissez votre fichier ici",
+                type=["jpg", "png", "jpeg"],
+                max_upload_size=10,
+                help="JPEG ou PNG, 10 Mo maximum. Vous pouvez remplacer la photo avant de lancer l’analyse.",
+            )
+            
+            if uploaded_file is not None:
+                try:
+                    preview = Image.open(uploaded_file)
+                    width, height = preview.size
+                    st.image(preview, caption=f"Aperçu — {width} × {height} pixels", use_container_width=True)
+                    st.caption(
+                        "Conseil photo : gardez une feuille nette dans le cadre, montrez toute la feuille, "
+                        "utilisez une lumière naturelle et évitez les filtres. Remplacez la photo si elle est floue."
+                    )
+                    uploaded_file.seek(0)
+                except Exception:
+                    st.error("Impossible de lire cette image. Choisissez un fichier JPEG ou PNG valide.")
+                    uploaded_file = None
             
             if uploaded_file is not None:
                 st.info("Image chargée avec succès !")
                 
                 # Bouton d'action
-                if st.button('🔍 Lancer le Diagnostic', type="primary"):
+                if st.button('🔍 Analyser cette photo', type="primary"):
                     with st.spinner('Envoi à l\'IA en cours... 📡'):
                         try:
                             # 1. Préparation de l'image pour affichage
@@ -171,14 +216,23 @@ if st.session_state.prediction_data is None:
                             files = {"file": uploaded_file}
                             
                             # 3. Requête POST vers FastAPI
-                            response = requests.post(API_URL, files=files)
+                            response = requests.post(
+                                API_URL,
+                                files=files,
+                                data={"model_id": selected_model_id},
+                                timeout=30,
+                            )
                             
                             # 4. Traitement de la réponse
                             if response.status_code == 200:
                                 st.session_state.prediction_data = response.json()
                                 st.rerun() # Recharger pour afficher les résultats
                             else:
-                                st.error(f"Erreur API: Code {response.status_code}")
+                                try:
+                                    detail = response.json().get("detail", "")
+                                except ValueError:
+                                    detail = ""
+                                st.error(detail or f"Erreur API: Code {response.status_code}")
                         except Exception as e:
                             st.error(f"Erreur de connexion : {e}")
                             st.warning("Assurez-vous que le serveur backend (FastAPI) est lancé.")
@@ -195,12 +249,17 @@ else:
     data = st.session_state.prediction_data
     plant_class = data.get('class', 'Inconnue') # .get pour éviter les crashs
     confidence = data.get('confidence', 0) * 100
+    uncertain = bool(data.get("uncertain", False))
     
     # Vérification si la plante est saine (mot clé "healthy")
-    is_healthy = "healthy" in plant_class.lower()
+    is_healthy = "healthy" in plant_class.lower() and not uncertain
     
     # Configuration dynamique (Couleurs et Images)
-    if is_healthy:
+    if uncertain:
+        current_farmer_img = SAD_FARMER_LOCAL if os.path.exists(SAD_FARMER_LOCAL) else FALLBACK_SAD_URL
+        status_color = "orange"
+        emoji = "❓"
+    elif is_healthy:
         current_farmer_img = HAPPY_FARMER_LOCAL if os.path.exists(HAPPY_FARMER_LOCAL) else FALLBACK_HAPPY_URL
         status_color = "green"
         emoji = "✅"
@@ -209,7 +268,7 @@ else:
         status_color = "red"
         emoji = "⚠️"
 
-    st.markdown(f"## {emoji} Rapport de Diagnostic")
+    st.markdown(f"## {emoji} Résultat de la photo")
     
     with st.container():
         # Début de la carte de résultat
@@ -224,20 +283,27 @@ else:
         # Colonne Droite : Résultats
         with col_res_info:
             st.image(current_farmer_img, width=250)
+            if data.get("scope"):
+                st.caption(data["scope"])
             
             # Affichage de la classe détectée
-            st.markdown(f"<h2 style='color: {status_color};'>{plant_class.upper()}</h2>", unsafe_allow_html=True)
+            readable_class = plant_class.replace("___", " — ").replace("__", " ").replace("_", " ")
+            st.markdown(f"<h2 style='color: {status_color};'>{readable_class}</h2>", unsafe_allow_html=True)
             
-            if is_healthy:
-                st.success("La plante est saine ! Le fermier est content.")
-                st.balloons()
+            if uncertain:
+                st.error("Résultat incertain : ne vous appuyez pas sur cette proposition.")
+                st.write("Prenez une autre photo nette ou demandez l'avis d'un conseiller agricole local.")
+                st.caption(data.get("uncertainty_reason", "Le modèle n’a pas atteint son seuil provisoire de confiance."))
+            elif is_healthy:
+                st.info("Cette photo ressemble aux exemples de feuilles saines du modèle. Cela ne confirme pas que toute la plante est saine.")
             else:
-                st.error("Maladie détectée ! Le fermier est inquiet.")
-                st.write("**Action Suggérée :** Vérifiez l'irrigation et isolez la plante si nécessaire.")
+                st.warning("La photo ressemble à un exemple avec ces symptômes. D'autres causes peuvent produire une apparence similaire.")
+                st.write("Ne pulvérisez pas de produit et n'arrachez pas la plante sur la base de ce résultat seul. Demandez conseil à un agent agricole local.")
 
-            # Barre de confiance
-            st.write(f"**Confiance IA :** {confidence:.2f}%")
-            st.progress(int(confidence))
+            st.write(f"**Score interne du modèle :** {confidence:.2f}%")
+            st.caption("Ce score n'est pas une garantie de fiabilité. Le modèle n'est pas encore validé sur des photos de nombreuses fermes marocaines.")
+            if data.get("notice"):
+                st.caption(data["notice"])
             
             st.markdown("---")
             

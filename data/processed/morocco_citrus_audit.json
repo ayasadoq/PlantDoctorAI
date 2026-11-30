@@ -1,0 +1,163 @@
+{
+  "metadata_file": "data\\raw\\morocco_citrus_metadata.csv",
+  "archive_file": "data\\raw\\morocco_citrus_kzt9ksmtn2_v1.zip",
+  "image_rows": 610,
+  "metadata_split_counts": {
+    "train": 440,
+    "val": 78,
+    "test": 92
+  },
+  "class_counts": {
+    "California_Red_Scale-like_Signs": 157,
+    "Greasy_Spot-like_Symptoms": 166,
+    "Greening-like_Symptoms": 126,
+    "Apparently_Healthy": 161
+  },
+  "metadata_split_class_counts": {
+    "train": {
+      "California_Red_Scale-like_Signs": 111,
+      "Greasy_Spot-like_Symptoms": 117,
+      "Greening-like_Symptoms": 75,
+      "Apparently_Healthy": 137
+    },
+    "val": {
+      "California_Red_Scale-like_Signs": 25,
+      "Greasy_Spot-like_Symptoms": 16,
+      "Greening-like_Symptoms": 29,
+      "Apparently_Healthy": 8
+    },
+    "test": {
+      "California_Red_Scale-like_Signs": 21,
+      "Greasy_Spot-like_Symptoms": 33,
+      "Greening-like_Symptoms": 22,
+      "Apparently_Healthy": 16
+    }
+  },
+  "archive_split_class_counts": {
+    "test/Apparently_Healthy": 16,
+    "test/California_Red_Scale-like_Signs": 21,
+    "test/Greasy_Spot-like_Symptoms": 33,
+    "test/Greening-like_Symptoms": 23,
+    "train/Apparently_Healthy": 137,
+    "train/California_Red_Scale-like_Signs": 111,
+    "train/Greasy_Spot-like_Symptoms": 102,
+    "train/Greening-like_Symptoms": 74,
+    "val/Apparently_Healthy": 8,
+    "val/California_Red_Scale-like_Signs": 25,
+    "val/Greasy_Spot-like_Symptoms": 31,
+    "val/Greening-like_Symptoms": 29
+  },
+  "trees_per_split": {
+    "train": 11,
+    "val": 5,
+    "test": 5
+  },
+  "tree_overlap": {
+    "train-val": [
+      "T02",
+      "T04",
+      "T10"
+    ],
+    "train-test": [
+      "T04",
+      "T07",
+      "T08"
+    ],
+    "val-test": [
+      "T04",
+      "T06"
+    ]
+  },
+  "leaf_overlap": {
+    "train-val": [],
+    "train-test": [],
+    "val-test": []
+  },
+  "invalid_paths": [],
+  "missing_file_count": 0,
+  "missing_file_examples": [],
+  "metadata_split_path_mismatch_count": 22,
+  "metadata_split_path_mismatch_examples": [
+    {
+      "metadata_path": "California_Red_Scale-like_Signs/val/img_004.jpg",
+      "archive_path": "A Field-Based Image Dataset of Healthy and Damaged/CitrusDataset/train/California_Red_Scale-like_Signs/img_004.jpg"
+    },
+    {
+      "metadata_path": "California_Red_Scale-like_Signs/train/img_015.jpg",
+      "archive_path": "A Field-Based Image Dataset of Healthy and Damaged/CitrusDataset/val/California_Red_Scale-like_Signs/img_015.jpg"
+    },
+    {
+      "metadata_path": "Greasy_Spot-like_Symptoms/train/img_004.jpg",
+      "archive_path": "A Field-Based Image Dataset of Healthy and Damaged/CitrusDataset/val/Greasy_Spot-like_Symptoms/img_004.jpg"
+    },
+    {
+      "metadata_path": "Greasy_Spot-like_Symptoms/train/img_006.jpg",
+      "archive_path": "A Field-Based Image Dataset of Healthy and Damaged/CitrusDataset/val/Greasy_Spot-like_Symptoms/img_006.jpg"
+    },
+    {
+      "metadata_path": "Greasy_Spot-like_Symptoms/train/img_009.jpg",
+      "archive_path": "A Field-Based Image Dataset of Healthy and Damaged/CitrusDataset/val/Greasy_Spot-like_Symptoms/img_009.jpg"
+    },
+    {
+      "metadata_path": "Greasy_Spot-like_Symptoms/train/img_010.jpg",
+      "archive_path": "A Field-Based Image Dataset of Healthy and Damaged/CitrusDataset/val/Greasy_Spot-like_Symptoms/img_010.jpg"
+    },
+    {
+      "metadata_path": "Greasy_Spot-like_Symptoms/train/img_014.png",
+      "archive_path": "A Field-Based Image Dataset of Healthy and Damaged/CitrusDataset/val/Greasy_Spot-like_Symptoms/img_014.png"
+    },
+    {
+      "metadata_path": "Greasy_Spot-like_Symptoms/train/img_015.jpg",
+      "archive_path": "A Field-Based Image Dataset of Healthy and Damaged/CitrusDataset/val/Greasy_Spot-like_Symptoms/img_015.jpg"
+    },
+    {
+      "metadata_path": "Greasy_Spot-like_Symptoms/train/img_031.jpg",
+      "archive_path": "A Field-Based Image Dataset of Healthy and Damaged/CitrusDataset/val/Greasy_Spot-like_Symptoms/img_031.jpg"
+    },
+    {
+      "metadata_path": "Greasy_Spot-like_Symptoms/train/img_033.jpg",
+      "archive_path": "A Field-Based Image Dataset of Healthy and Damaged/CitrusDataset/val/Greasy_Spot-like_Symptoms/img_033.jpg"
+    },
+    {
+      "metadata_path": "Greasy_Spot-like_Symptoms/train/img_042.jpg",
+      "archive_path": "A Field-Based Image Dataset of Healthy and Damaged/CitrusDataset/val/Greasy_Spot-like_Symptoms/img_042.jpg"
+    },
+    {
+      "metadata_path": "Greasy_Spot-like_Symptoms/train/img_043.jpg",
+      "archive_path": "A Field-Based Image Dataset of Healthy and Damaged/CitrusDataset/val/Greasy_Spot-like_Symptoms/img_043.jpg"
+    },
+    {
+      "metadata_path": "Greasy_Spot-like_Symptoms/train/img_050.jpg",
+      "archive_path": "A Field-Based Image Dataset of Healthy and Damaged/CitrusDataset/val/Greasy_Spot-like_Symptoms/img_050.jpg"
+    },
+    {
+      "metadata_path": "Greasy_Spot-like_Symptoms/train/img_053.jpg",
+      "archive_path": "A Field-Based Image Dataset of Healthy and Damaged/CitrusDataset/val/Greasy_Spot-like_Symptoms/img_053.jpg"
+    },
+    {
+      "metadata_path": "Greasy_Spot-like_Symptoms/train/img_054.jpg",
+      "archive_path": "A Field-Based Image Dataset of Healthy and Damaged/CitrusDataset/val/Greasy_Spot-like_Symptoms/img_054.jpg"
+    },
+    {
+      "metadata_path": "Greasy_Spot-like_Symptoms/train/img_060.jpg",
+      "archive_path": "A Field-Based Image Dataset of Healthy and Damaged/CitrusDataset/val/Greasy_Spot-like_Symptoms/img_060.jpg"
+    },
+    {
+      "metadata_path": "Greasy_Spot-like_Symptoms/train/img_061.jpg",
+      "archive_path": "A Field-Based Image Dataset of Healthy and Damaged/CitrusDataset/val/Greasy_Spot-like_Symptoms/img_061.jpg"
+    },
+    {
+      "metadata_path": "Greasy_Spot-like_Symptoms/train/img_067.jpg",
+      "archive_path": "A Field-Based Image Dataset of Healthy and Damaged/CitrusDataset/val/Greasy_Spot-like_Symptoms/img_067.jpg"
+    },
+    {
+      "metadata_path": "Greasy_Spot-like_Symptoms/train/img_069.jpg",
+      "archive_path": "A Field-Based Image Dataset of Healthy and Damaged/CitrusDataset/val/Greasy_Spot-like_Symptoms/img_069.jpg"
+    },
+    {
+      "metadata_path": "Greasy_Spot-like_Symptoms/val/img_156.jpg",
+      "archive_path": "A Field-Based Image Dataset of Healthy and Damaged/CitrusDataset/train/Greasy_Spot-like_Symptoms/img_156.jpg"
+    }
+  ],
+  "archive_integrity": "passed"
+}

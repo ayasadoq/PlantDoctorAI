@@ -1,0 +1,45 @@
+{
+  "purpose": "cross-source behavior probe only; not a Morocco accuracy or disease validation",
+  "source": "BDLemonLeaf v5, Dhaka, Bangladesh",
+  "model": "artifacts\\morocco-citrus-visual-v1\\model.keras",
+  "class_names": [
+    "Apparently_Healthy",
+    "California_Red_Scale-like_Signs",
+    "Greasy_Spot-like_Symptoms",
+    "Greening-like_Symptoms"
+  ],
+  "candidate_mapping": {
+    "Healthy": "Apparently_Healthy",
+    "Greening": "Greening-like_Symptoms"
+  },
+  "summary_by_source_label": {
+    "Greening": {
+      "images": 597,
+      "tentative_target": "Greening-like_Symptoms",
+      "predicted_class_counts": {
+        "Apparently_Healthy": 138,
+        "California_Red_Scale-like_Signs": 35,
+        "Greasy_Spot-like_Symptoms": 220,
+        "Greening-like_Symptoms": 204
+      },
+      "fraction_predicted_as_tentative_target": 0.3417085427135678,
+      "mean_uncalibrated_score_for_tentative_target": 0.30908069014549255,
+      "mean_uncalibrated_top_score": 0.6499764919281006
+    },
+    "Healthy": {
+      "images": 221,
+      "tentative_target": "Apparently_Healthy",
+      "predicted_class_counts": {
+        "Apparently_Healthy": 94,
+        "California_Red_Scale-like_Signs": 9,
+        "Greasy_Spot-like_Symptoms": 54,
+        "Greening-like_Symptoms": 64
+      },
+      "fraction_predicted_as_tentative_target": 0.4253393665158371,
+      "mean_uncalibrated_score_for_tentative_target": 0.3900970220565796,
+      "mean_uncalibrated_top_score": 0.6634535789489746
+    }
+  },
+  "interpretation": "Score patterns can reveal obvious domain mismatch or model bias, but do not establish that the source labels are correct or that the model diagnoses disease.",
+  "predictions_csv": "data\\processed\\bdlemonleaf_v5_morocco_model_probe\\predictions.csv"
+}

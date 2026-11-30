@@ -1,0 +1,14 @@
+# Large downloaded data stays local; keep metadata and provenance in source control.
+data/raw/*.zip
+data/raw/**/*.zip
+data/raw/CitrusDataset/
+data/raw/unpacked/
+data/raw/bdlemonleaf_v5/
+data/raw/bangladesh_lemon/
+.venv/
+artifacts/
+__pycache__/
+*.py[cod]
+training-install.log
+training-install.err
+.env
